@@ -1,0 +1,819 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PT-109
+
+ | Doubletake.style</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    :root {
+      --bg: #f7f5f2;
+      --bg-alt: #ffffff;
+      --text: #111111;
+      --muted: #666666;
+      --accent: #003366;
+      --accent-soft: #c59b6d;
+      --border: #ded9cf;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.18);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 3rem;
+    }
+
+    /* Header */
+
+    .site-header {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .site-header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .logo-link img {
+      height: 100px;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .header-nav a {
+      position: relative;
+      padding-bottom: 0.15rem;
+    }
+
+    .header-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent-soft);
+      transition: width 0.22s ease-out;
+    }
+
+    .header-nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Product layout */
+
+    .breadcrumbs {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin: 1rem 0 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumbs a {
+      color: var(--muted);
+    }
+
+    .breadcrumbs a:hover {
+      color: var(--accent);
+    }
+
+    .product-card {
+      background: var(--bg-alt);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: flex-start;
+    }
+
+    .product-media {
+      position: relative;
+    }
+
+    .image-frame {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: #f2f0eb;
+    }
+
+    .image-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+    }
+
+    .product-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .product-title {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: clamp(1.9rem, 2.4vw, 2.4rem);
+      letter-spacing: 0.03em;
+      margin: 0;
+    }
+
+    .product-subtitle {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .price-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.25rem;
+      align-items: baseline;
+      margin-top: 0.5rem;
+    }
+
+    .price {
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .tax-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .product-blurb {
+      font-size: 0.95rem;
+      color: #2b2b2b;
+      margin-top: 0.75rem;
+    }
+
+    /* Purchase form */
+
+    .purchase-form {
+      margin-top: 0.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .field-label span.helper {
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 400;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .sizes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+      width: 100%;
+    }
+
+    .size-pill {
+      position: relative;
+      flex: 1 1 0;
+    }
+
+    .size-pill input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .size-pill label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      cursor: pointer;
+      background: #faf7f0;
+      transition: background 0.18s ease-out, border-color 0.18s ease-out,
+        color 0.18s ease-out, transform 0.12s ease-out;
+    }
+
+    .size-pill input:checked + label {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .size-pill input:focus-visible + label {
+      outline: 2px solid var(--accent-soft);
+      outline-offset: 2px;
+    }
+
+    .fit-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.7rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out,
+        background 0.18s ease-out, border-color 0.18s ease-out,
+        color 0.18s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg-alt);
+      box-shadow: 0 12px 24px rgba(0, 17, 51, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: #004b99;
+      transform: translateY(-1px);
+      box-shadow: 0 16px 30px rgba(0, 17, 51, 0.4);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent-soft);
+      background: #f8f2ea;
+    }
+
+    .meta-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .meta-list dt {
+      font-weight: 600;
+    }
+
+    .meta-list dd {
+      margin: 0.1rem 0 0;
+      color: var(--muted);
+    }
+
+    /* Details blocks */
+
+    .accordions {
+      margin-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .accordion {
+      border-radius: 12px;
+      background: #faf7f0;
+      padding: 0.5rem 0.85rem;
+    }
+
+    .accordion summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .accordion summary::after {
+      content: "+";
+      font-size: 1rem;
+      color: var(--muted);
+      margin-left: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .accordion[open] summary::after {
+      content: "–";
+    }
+
+    .accordion-content {
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .accordion-content ul {
+      padding-left: 1.1rem;
+      margin: 0.2rem 0 0.2rem;
+    }
+
+    /* Size chart */
+
+    .size-chart {
+      margin-top: 2.5rem;
+      background: var(--bg-alt);
+      border-radius: var(--radius-lg);
+      padding: 2rem 2.25rem;
+      border: 1px solid var(--border);
+    }
+
+    .size-chart h2 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .size-chart p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .size-table-wrapper {
+      margin-top: 1rem;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    thead {
+      background: #f7f2e6;
+    }
+
+    th,
+    td {
+      padding: 0.6rem 0.8rem;
+      text-align: center;
+      border-bottom: 1px solid #e3ddd2;
+      white-space: nowrap;
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+
+    /* Extra cards */
+
+    .product-extra {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .extra-card {
+      background: transparent;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 1.1rem 1.3rem;
+      font-size: 0.85rem;
+    }
+
+    .extra-card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+    }
+
+    .extra-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Footer */
+
+    .site-footer {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 960px) {
+      .product-card {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.6rem;
+      }
+      .product-extra {
+        grid-template-columns: 1fr;
+      }
+      .meta-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .site-header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+
+      .header-meta {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .shell {
+        padding: 1.2rem 1.2rem 2.5rem;
+      }
+
+      .product-card {
+        padding: 1.6rem 1.2rem;
+        border-radius: 18px;
+      }
+
+      .size-chart {
+        padding: 1.5rem 1.4rem;
+        border-radius: 18px;
+      }
+
+      .btn-row {
+        width: 100%;
+      }
+
+      .btn,
+      .btn-ghost {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="logo-link">
+        <img src="images/doubletake-style-logo-navy-clear.png" alt="Doubletake.style logo" />
+      </a>
+
+      <div class="header-meta">
+        <span>21st Century Classics</span>
+        <nav class="header-nav">
+          <a href="index.html#styles">Jackets</a>
+          <a href="index.html#story">About</a>
+          <a href="cart.html">Cart <span data-cart-count></span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <nav class="breadcrumbs">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <a href="index.html#styles">Jackets</a>
+      <span>›</span>
+      <span>PT-109
+
+</span>
+    </nav>
+
+    <section class="product-card" aria-labelledby="product-title">
+      <div class="product-media">
+        <div class="image-frame">
+          <img
+            src="images/PT-109
+
+-grey.jpg"
+            alt="PT-109
+
+ jacket from Doubletake.style" />
+        </div>
+        <p class="image-caption">
+          A naval-inspired mid-grey in smooth cotton &mdash; a quiet workhorse built for year-round wear.
+        </p>
+      </div>
+
+      <div class="product-summary">
+        <header>
+          <h1 id="product-title" class="product-title">PT-109
+
+</h1>
+          <p class="product-subtitle">Unstructured Warm-Weather Blazer</p>
+
+          <div class="price-row">
+            <span class="price">$350
+</span>
+            <span class="tax-note">Complimentary U.S. shipping &amp; easy returns.</span>
+          </div>
+
+          <p class="product-blurb">
+            Named for the patrol boat that rewrote a young officer’s future, PT-109
+
+ brings that same utilitarian cool to an everyday blazer. The pure cotton
+            cloth is soft but resilient, the mid-grey tone pairs with almost everything you own, and the unstructured build keeps it firmly on the relaxed side
+            of tailored. It’s the jacket that lives by the door &mdash; ready for airports, offices, and last-minute dinners.
+          </p>
+        </header>
+
+        <form class="purchase-form">
+          <div>
+            <div class="field-label">
+              <span>Size</span>
+              <span class="helper">View size chart below</span>
+            </div>
+
+            <fieldset class="sizes" aria-label="Select size">
+              <div class="size-pill">
+                <input type="radio" name="size" id="size-s" checked />
+                <label for="size-s">S</label>
+              </div>
+              <div class="size-pill">
+                <input type="radio" name="size" id="size-m" />
+                <label for="size-m">M</label>
+              </div>
+              <div class="size-pill">
+                <input type="radio" name="size" id="size-l" />
+                <label for="size-l">L</label>
+              </div>
+              <div class="size-pill">
+                <input type="radio" name="size" id="size-xl" />
+                <label for="size-xl">XL</label>
+              </div>
+              <div class="size-pill">
+                <input type="radio" name="size" id="size-xxl" />
+                <label for="size-xxl">XXL</label>
+              </div>
+            </fieldset>
+
+            <p class="fit-note">
+              True to size with a relaxed, modern drape. If you’re between sizes, size down for a sharper fit or up for more ease over knitwear.
+            </p>
+          </div>
+
+          <div>
+            <div class="field-label">
+              <span>Quantity</span>
+            </div>
+            <select
+              name="quantity"
+              aria-label="Select quantity"
+              style="margin-top:0.3rem; padding:0.45rem 0.75rem; border-radius:999px; border:1px solid var(--border); font-size:0.9rem; background:#faf7f0;">
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+              <option>6</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" data-add-to-cart>
+              Add to Cart
+            </button>
+            <button type="button" class="btn btn-ghost">Save to Wishlist</button>
+          </div>
+
+          <dl class="meta-list" aria-label="Key product details">
+            <div>
+              <dt>Fabric</dt>
+              <dd>100% cotton crosshatch</dd>
+            </div>
+            <div>
+              <dt>Construction</dt>
+              <dd>Unstructured, unlined body; soft shoulder</dd>
+            </div>
+            <div>
+              <dt>Pockets</dt>
+              <dd>Patch hip pockets, welt chest pocket, interior ticket pocket</dd>
+            </div>
+            <div>
+              <dt>Origin</dt>
+              <dd>Made in Los Angeles</dd>
+            </div>
+          </dl>
+
+          <div class="accordions">
+            <details class="accordion" open>
+              <summary>Fabric &amp; Make</summary>
+              <div class="accordion-content">
+                <ul>
+                  <li>Mid-weight cotton that works from early spring through late fall.</li>
+                  <li>Softly structured lapel that holds its roll without feeling rigid.</li>
+                  <li>Tonally dyed corozo buttons inspired by naval uniforms and vintage field jackets.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="accordion">
+              <summary>Care</summary>
+              <div class="accordion-content">
+                <p>
+                  Dry clean recommended. For occasional refreshing, steam lightly and hang on a wide wooden hanger. Avoid wire hangers to maintain the shoulder line.
+                </p>
+              </div>
+            </details>
+
+            <details class="accordion">
+              <summary>Shipping &amp; Returns</summary>
+              <div class="accordion-content">
+                <p>
+                  Complimentary ground shipping within the continental U.S. Returns and exchanges accepted within 30 days in original condition with tags attached.
+                </p>
+              </div>
+            </details>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="size-chart" aria-label="Size chart">
+      <h2>Size Chart</h2>
+      <p>Measurements are in inches and refer to the jacket itself. For a comfortable fit, compare to a similar blazer you own.</p>
+
+      <div class="size-table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Size</th>
+              <th>Chest</th>
+              <th>Shoulder</th>
+              <th>Sleeve</th>
+              <th>Back Length</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>S</td>
+              <td>38.5</td>
+              <td>17.5</td>
+              <td>24.5</td>
+              <td>28.5</td>
+            </tr>
+            <tr>
+              <td>M</td>
+              <td>40.5</td>
+              <td>18.0</td>
+              <td>25.0</td>
+              <td>29.0</td>
+            </tr>
+            <tr>
+              <td>L</td>
+              <td>42.5</td>
+              <td>18.5</td>
+              <td>25.5</td>
+              <td>29.5</td>
+            </tr>
+            <tr>
+              <td>XL</td>
+              <td>44.5</td>
+              <td>19.25</td>
+              <td>25.75</td>
+              <td>29.75</td>
+            </tr>
+            <tr>
+              <td>XXL</td>
+              <td>46.5</td>
+              <td>19.9</td>
+              <td>26.0</td>
+              <td>30.0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="product-extra">
+      <article class="extra-card">
+        <h3>Fit &amp; Feel</h3>
+        <p>
+          Designed to move with you, not against you. The unlined body and soft shoulder keep PT-109
+
+ easy over tees, oxfords, or lightweight knitwear.
+        </p>
+      </article>
+
+      <article class="extra-card">
+        <h3>Where to Wear</h3>
+        <p>
+          Over a hoodie for travel days, with a button-down for the office, or thrown atop a tee and jeans when plans escalate after sunset.
+        </p>
+      </article>
+
+      <article class="extra-card">
+        <h3>Style Notes</h3>
+        <p>
+          Mid-grey sits perfectly between navy and black, grounding brighter pieces and sharpening casual basics without ever shouting for attention.
+        </p>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      Doubletake.style &mdash; 21st Century Classics for coastal days and city nights.
+    </footer>
+  </main>
+
+  <script src="cart.js"></script>
+</body>
+</html>

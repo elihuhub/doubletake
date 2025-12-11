@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Doubletake.style – 21st Century Classics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Doubletake.style makes unstructured 100% cotton jackets — not quite sport coats, not quite blazers — crafted in Los Angeles in herringbone and crosshatch weaves for modern coastal and city life.">
+
+  <style>
+    :root {
+      --bg: #f7f5f2;
+      --bg-alt: #ffffff;
+      --text: #111111;
+      --muted: #666666;
+      --accent: #003366;
+      --accent-soft: #c59b6d;
+      --border-soft: #dddddd;
+      --max-width: 1100px;
+      --radius-lg: 18px;
+      --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Optional Catchland font if you want to use it elsewhere */
+    @font-face {
+      font-family: 'Catchland';
+      src: url('fonts/Catchland.woff2') format('woff2'),
+           url('fonts/Catchland.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* Header / Hero */
+
+    header.hero {
+      position: relative;
+      min-height: 80vh;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: left;
+    }
+
+    header.hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.1)),
+        url("images/hero-pinstripe.jpg") center / cover no-repeat;
+      z-index: -2;
+    }
+
+    header.hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent 60%);
+      z-index: -1;
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: var(--max-width);
+      padding: 3.5rem 1.5rem 4.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-top {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-bottom: 2rem;
+    }
+
+    .logo {
+      display: inline-block;
+    }
+
+    /* Hero logo – keep aspect ratio, scale down on smaller screens */
+    .logo img {
+      display: block;
+      max-width: min(520px, 80vw);
+      height: auto;
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .hero-body {
+      max-width: 540px;
+      text-align: center;
+    }
+
+    .hero-kicker {
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      opacity: 0.8;
+    }
+
+    .hero-title {
+      font-size: 2.4rem;
+      line-height: 1.15;
+      margin: 0 0 1.5rem;
+    }
+
+    .hero-text {
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.6rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+                  background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #111111;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #ffffff;
+    }
+
+    main {
+      background: var(--bg);
+    }
+
+    .section {
+      padding: 4rem 1.5rem;
+    }
+
+    .section-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 2rem;
+    }
+
+    .section-label {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin: 0;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      max-width: 520px;
+    }
+
+    /* "The Jacket" intro */
+
+    .the-jacket-card {
+      background: var(--bg-alt);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.75rem 2rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      font-size: 0.98rem;
+    }
+
+    /* Triple image strip */
+
+    .triple-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .triple-item {
+      background: var(--bg-alt);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .triple-image-wrapper {
+      position: relative;
+      overflow: hidden;
+      border: none;
+      box-shadow: none;
+      background: #ffffff;
+      line-height: 0;
+    }
+
+    .triple-image-wrapper img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border: none !important;
+      box-shadow: none !important;
+      margin: 0;
+      margin-bottom: -2px; /* hide any dark pixel at the very bottom */
+    }
+
+    .triple-caption {
+      padding: 0.9rem 1rem 1.1rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Feature block: Café Crème with Mocha Stripe */
+
+    .feature-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .feature-copy {
+      font-size: 0.98rem;
+    }
+
+    .feature-copy h3 {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      font-size: 1.3rem;
+    }
+
+    .feature-copy p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .feature-image-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: none !important;
+      border: none !important;
+      line-height: 0;
+    }
+
+    .feature-image-card a {
+      display: block;
+    }
+
+    .feature-image-card img {
+      width: 100%;
+      height: auto;
+      border: none !important;
+      box-shadow: none !important;
+      margin: 0;
+      margin-bottom: -2px;
+    }
+
+    /* Styles grid */
+
+    .styles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .style-card {
+      background: var(--bg-alt);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: none !important;
+      border: none !important;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .style-card-link {
+      display: block;
+      height: 100%;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .style-content {
+      padding: 1.25rem 1.25rem 1.5rem;
+      font-size: 0.92rem;
+    }
+
+    .style-name {
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      font-size: 1rem;
+    }
+
+    .style-text {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .style-image-wrapper {
+      position: relative;
+      margin: 0 1.25rem 1.1rem;
+      border-radius: 12px;
+      overflow: hidden;
+      border: none !important;
+      box-shadow: none !important;
+      background: #ffffff;
+      line-height: 0;
+    }
+
+    .style-image-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: none !important;
+      box-shadow: none !important;
+      margin: 0;
+      margin-bottom: -2px;
+    }
+
+    /* Fit & fabric */
+
+    .fit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .fit-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .fit-list li {
+      margin-bottom: 0.7rem;
+      padding-left: 1.4rem;
+      position: relative;
+    }
+
+    .fit-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent-soft);
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .fit-highlight {
+      background: var(--bg-alt);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.5rem 1.6rem;
+      border: 1px dashed var(--border-soft);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Provenance */
+
+    .provenance-card {
+      background: var(--bg-alt);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.75rem 2rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+
+    .cta-center {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+
+    .btn-ghost-dark {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding-inline: 1.8rem;
+    }
+
+    .btn-ghost-dark:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      background: #f0ede7;
+      padding: 1.5rem 1.5rem 2rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-weight: 600;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      color: var(--muted);
+    }
+
+    .footer-links a {
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.6rem;
+      color: var(--muted);
+    }
+
+    /* Prevent logo distortion on PDP headers (if reused) */
+    .logo-link img {
+      width: auto;
+      height: auto;
+      max-width: 260px;
+      max-height: 120px;
+      object-fit: contain;
+    }
+
+    /* Newsletter dropdown / popup */
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .newsletter-modal {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease-out;
+      z-index: 9999;
+    }
+
+    .newsletter-modal.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .newsletter-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .newsletter-panel {
+      position: relative;
+      width: min(480px, 92vw);
+      margin-top: 0;
+      background: var(--bg-alt, #ffffff);
+      border-radius: var(--radius-lg, 18px);
+      box-shadow: var(--shadow-soft, 0 18px 45px rgba(0, 0, 0, 0.18));
+      padding: 24px 22px 20px;
+      transform: translateY(-120%);
+      opacity: 0;
+    }
+
+    .newsletter-modal.is-visible .newsletter-panel {
+      animation: newsletterSlideDown 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    @keyframes newsletterSlideDown {
+      0% {
+        transform: translateY(-120%);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(15vh);
+        opacity: 1;
+      }
+    }
+
+    .newsletter-logo {
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    .newsletter-logo img {
+      max-width: 180px;
+      height: auto;
+      display: block;
+    }
+
+    .newsletter-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      border: none;
+      background: transparent;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--muted, #666666);
+    }
+
+    .newsletter-eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted, #666666);
+      margin: 4px 0 6px;
+    }
+
+    .newsletter-title {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.25;
+      color: var(--text, #111111);
+    }
+
+    .newsletter-copy {
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted, #444444);
+    }
+
+    .newsletter-form {
+      margin: 0 0 10px;
+    }
+
+    .newsletter-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .newsletter-input-row input[type="email"] {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft, #dddddd);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .newsletter-input-row input[type="email"]:focus {
+      border-color: var(--accent, #003366);
+      box-shadow: 0 0 0 1px var(--accent-soft, #c59b6d33);
+    }
+
+    .newsletter-input-row button {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      background: var(--accent, #003366);
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .newsletter-input-row button:active {
+      transform: translateY(1px);
+    }
+
+    .newsletter-small {
+      margin: 6px 2px 0;
+      font-size: 11px;
+      color: var(--muted, #777777);
+    }
+
+    .newsletter-message {
+      display: none;
+      margin: 4px 2px 4px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--text, #111111);
+    }
+
+    .newsletter-message-error {
+      color: #b3261e;
+    }
+
+    .newsletter-message.is-visible {
+      display: block;
+    }
+
+    .newsletter-dismiss {
+      margin-top: 6px;
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      color: var(--muted, #777777);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      header.hero {
+        text-align: left;
+        align-items: flex-end;
+      }
+
+      .hero-inner {
+        padding-top: 4.5rem;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .feature-split,
+      .fit-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero-top {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .hero-actions {
+        flex-direction: row;
+        width: 100%;
+      }
+
+      .hero-actions .btn {
+        flex: 1;
+        justify-content: center;
+      }
+
+      .logo img {
+        max-width: 260px;
+      }
+
+      .triple-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .section {
+        padding-inline: 1.25rem;
+      }
+
+      .logo-link img {
+        max-width: 200px;
+        max-height: 100px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 1.75rem;
+      }
+
+      .logo img {
+        max-width: 220px;
+      }
+
+      .section {
+        padding-block: 1.5rem;
+      }
+    }
+    .newsletter-logo {
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.newsletter-logo img {
+  max-width: 180px;
+  height: auto;
+  display: block;
+  margin: 0 auto; /* centers the block image */
+}
+
+  </style>
+  
+</head>
+<body>
+
+  <!-- Newsletter 10% Off Popup -->
+  <div id="newsletter-modal" class="newsletter-modal">
+    <div class="newsletter-backdrop" data-close-newsletter></div>
+
+    <div class="newsletter-panel">
+      <button class="newsletter-close" type="button" data-close-newsletter aria-label="Close">
+        &times;
+      </button>
+
+      <div class="newsletter-logo">
+        <img src="images/doubletake-style-logo-navy-clear.png" alt="Doubletake.style logo" />
+      </div>
+
+      <p class="newsletter-eyebrow">New to Doubletake.style?</p>
+      <h2 class="newsletter-title">Get 10% off your first jacket</h2>
+      <p class="newsletter-copy">
+        Sign up for the Doubletake.style newsletter and we’ll email you a
+        <strong>10% discount code</strong> from <strong>hello@doubletake.style</strong>
+      </p>
+
+      <form id="newsletter-form" class="newsletter-form" novalidate>
+        <label for="newsletter-email" class="sr-only">Email address</label>
+        <div class="newsletter-input-row">
+          <input
+            type="email"
+            id="newsletter-email"
+            name="email"
+            placeholder="you@email.com"
+            required
+          />
+          <button type="submit">Get my 10% off</button>
+        </div>
+        <p class="newsletter-small">
+          We only email when there’s something worth a doubletake. No spam.
+        </p>
+      </form>
+
+      <p id="newsletter-success" class="newsletter-message">
+        Thanks for signing up! Check your inbox for your 10% code from
+        <strong>hello@doubletake.type</strong>.
+      </p>
+
+      <p id="newsletter-error" class="newsletter-message newsletter-message-error">
+        Something went wrong. Please try again in a moment.
+      </p>
+
+      <button class="newsletter-dismiss" type="button" data-close-newsletter>
+        Not right now
+      </button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="logo">
+          <img src="images/doubletake-style-logo.png" alt="Doubletake.style logo" />
+        </div>
+        <div class="tagline">21st Century Classics</div>
+      </div>
+
+      <div class="hero-body">
+        <div class="hero-kicker">Not a sport jacket. Not a blazer.</div>
+        <h1 class="hero-title">A 100% cotton coat that doesn’t play by the old rules.</h1>
+        <p class="hero-text">
+          Not quite a sport coat and not exactly a blazer, our solid and pinstripe 100% cotton jackets are true 21st-century classics. The white and tan styles are cut from distinctive herringbone that catches the light; the greys use a rich crosshatch weave that gives the color quiet depth and a clean, modern finish. Each jacket is crafted in Los Angeles with an unstructured design that molds to your frame over time and finished with a discreet interior pocket for everyday essentials. Together, they form a small, focused wardrobe of jackets you’ll reach for year-round.
+        </p>
+        <div class="hero-actions">
+          <a href="#styles" class="btn btn-primary">Shop the Collection</a>
+          <a href="#story" class="btn btn-secondary">Learn the Story</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- "THE JACKET" INTRO -->
+    <section class="section" id="story">
+      <div class="section-inner">
+        <div class="section-header">
+          <div class="section-label">The Jacket</div>
+          <h2 class="section-title">One coat, a lot of life.</h2>
+          <p class="section-subtitle">
+            Unstructured, breathable, and cut from textured herringbone or crosshatch cotton, Doubletake.style is built to move from train
+            platforms to café tables to late-night dinners.
+          </p>
+        </div>
+
+        <div class="the-jacket-card">
+          Doubletake.style began with a simple idea: one coat you can throw on with anything and still look sharp. Each jacket is cut from 100% cotton in Los Angeles, left unlined and easy so it settles into your shape and your days. Pinstripes nod to old ballparks and train timetables; the solid tones keep everything grounded and effortless.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-ACROSS IMAGE STRIP -->
+    <section class="section">
+      <div class="section-inner">
+        <div class="triple-grid">
+          <article class="triple-item">
+            <div class="triple-image-wrapper">
+              <a href="cafe-creme-mocha-stripe.html">
+                <img src="images/train-station-photo.jpg" alt="Jacket at a train station platform" />
+              </a>
+            </div>
+            <div class="triple-caption">
+              The Train Station Jacket — built for the commute, ready for the weekend.
+            </div>
+          </article>
+
+          <article class="triple-item">
+            <div class="triple-image-wrapper">
+              <a href="cafe-creme.html">
+                <img src="images/cafe-creme-solid.jpg" alt="Café Crème solid tan jacket" />
+              </a>
+            </div>
+            <div class="triple-caption">
+              Café Crème — sun-washed tan with a soft, lived-in feel.
+            </div>
+          </article>
+
+          <article class="triple-item">
+            <div class="triple-image-wrapper">
+              <a href="cafe-creme.html">
+                <img src="images/cafe-creme-closeup.jpg" alt="Close-up of Café Crème herringbone fabric" />
+              </a>
+            </div>
+            <div class="triple-caption">
+              Herringbone that dances in the sun — a texture you notice up close.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE: CAFE CREME WITH MOCHA STRIPE -->
+    <section class="section">
+      <div class="section-inner">
+        <div class="feature-split">
+          <div class="feature-copy">
+            <div class="section-label">Feature Style</div>
+            <h3>Café Crème with Mocha Stripe</h3>
+            <p>
+              Our Doubletake.style jackets are white, tan, and grey, each with the option of distinctive pinstripes.
+              Café Crème with Mocha Stripe is our warmest take — a tan base with a deep chocolate pinstripe that catches
+              the eye without shouting. It’s the jacket that has strangers doing a double take as you walk by.
+            </p>
+          </div>
+          <div class="feature-image-card">
+            <a href="cafe-creme-mocha-stripe.html">
+              <img src="images/cafe-creme-mocha-stripe.jpg"
+                   alt="Café Crème jacket with mocha pinstripe" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STYLES GRID -->
+    <section class="section" id="styles">
+      <div class="section-inner">
+        <div class="section-header">
+          <div class="section-label">The Originals</div>
+          <h2 class="section-title">7 jackets, limited run.</h2>
+          <p class="section-subtitle">
+            We made a limited batch of jackets across seven original styles. When they’re gone, this first run is history.
+          </p>
+        </div>
+
+        <div class="styles-grid">
+          <!-- Bahamas -->
+          <article class="style-card">
+            <a href="bahamas-white.html" class="style-card-link">
+              <div class="style-image-wrapper">
+                <img src="images/bahamas-white.jpg" alt="Bahamas White jacket" />
+              </div>
+              <div class="style-content">
+                <div class="style-name">Bahamas</div>
+                <p class="style-text">
+                  A crisp white jacket inspired by island mornings and sun-bleached docks.
+                  Bahamas white goes with everything — jeans, chinos, or swim shorts and bare feet.
+                </p>
+              </div>
+            </a>
+          </article>
+
+          <!-- Bahamas with Navy Stripe -->
+          <article class="style-card">
+            <a href="bahamas-white-navy-stripe.html" class="style-card-link">
+              <div class="style-image-wrapper">
+                <img src="images/bahamas-white-navy-stripe.jpg" alt="Bahamas with navy pinstripe" />
+              </div>
+              <div class="style-content">
+                <div class="style-name">Bahamas with Navy Stripe</div>
+                <p class="style-text">
+                  Take the clean canvas of Bahamas white and add a classic navy pinstripe for a subtle nod
+                  to old-school ballparks and train timetables. The stripe is sharp but understated, the kind
+                  that looks even better with a little wear.
+                </p>
+              </div>
+            </a>
+          </article>
+
+          <!-- Bahamas with Royal Stripe -->
+          <article class="style-card">
+            <a href="bahamas-white-royal-stripe.html" class="style-card-link">
+              <div class="style-image-wrapper">
+                <img src="images/bahamas-white-royal-stripe.jpg" alt="Bahamas with royal blue pinstripe" />
+              </div>
+              <div class="style-content">
+                <div class="style-name">Bahamas with Royal Stripe</div>
+                <p class="style-text">
+                  Same sun-washed white, but with a brighter royal blue stripe for a bolder, coastal feel.
+                  It’s the one you throw on for beach dinners, boat days, and long walks home under string lights.
+                </p>
+              </div>
+            </a>
+          </article>
+
+          <!-- Café Crème (solid) -->
+          <article class="style-card">
+            <a href="cafe-creme.html" class="style-card-link">
+              <div class="style-image-wrapper">
+                <img src="images/cafe-creme-solid.jpg" alt="Café Crème solid tan jacket" />
+              </div>
+              <div class="style-content">
+                <div class="style-name">Café Crème</div>
+                <p class="style-text">
+                  A soft tan that feels like your favorite coffee spot — warm, relaxed, and quietly refined.
+                  Café Crème pairs perfectly with denim or olive chinos and instantly knocks the formality out
+                  of a button-up shirt.
+                </p>
+              </div>
+            </a>
+          </article>
+
+          <!-- Café Crème with Mocha Stripe -->
+          <article class="style-card">
+            <a href="cafe-creme-mocha-stripe.html" class="style-card-link">
+              <div class="style-image-wrapper">
+                <img src="images/cafe-creme-mocha-stripe.jpg" alt="Café Crème jacket with mocha pinstripe" />
+              </div>
+              <div class="style-content">
+                <div class="style-name">Café Crème with Mocha Stripe</div>
+                <p class="style-text">
+                  The same easy tan base, elevated with a rich mocha pinstripe that reads tailored without feeling stiff.
+                  This is the jacket that turns a simple T-shirt and jeans into an outfit people remember.
+                </p>
+              </div>
+            </a>
+          </article>
+
+          <!-- PT109 Grey -->
+          <article class="style-card">
+            <a href="pt-109-grey.html" class="style-card-link">
+              <div class="style-image-wrapper">
+                <img src="images/pt-109-grey.jpg" alt="PT-109 Grey jacket" />
+              </div>
+              <div class="style-content">
+                <div class="style-name">PT-109</div>
+                <p class="style-text">
+                  PT-109 is our homage to utilitarian naval greys — grounded, minimal, and quietly tough.
+                  It’s the workhorse of the collection, clean enough for a meeting, relaxed enough for a bar stool.
+                </p>
+              </div>
+            </a>
+          </article>
+
+          <!-- PT-109 with Charcoal Stripe -->
+          <article class="style-card">
+            <a href="pt-109-grey-charcoal-stripe.html" class="style-card-link">
+              <div class="style-image-wrapper">
+                <img src="images/pt-109-grey-charcoal-stripe.jpg" alt="PT109 Grey jacket with charcoal pinstripe" />
+              </div>
+              <div class="style-content">
+                <div class="style-name">PT-109 with Charcoal Stripe</div>
+                <p class="style-text">
+                  Add a charcoal pinstripe to PT-109 and you get a modern riff on the power suit,
+                  minus the padding and weight. It’s sharp, lean, and lets the crosshatch texture and stripe
+                  do all the talking.
+                </p>
+              </div>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FIT & FABRIC (Care anchor) -->
+    <section class="section" id="fit-fabric">
+      <div class="section-inner">
+        <div class="section-header">
+          <div class="section-label">Fit & Fabric</div>
+          <h2 class="section-title">Why it feels different when you put it on.</h2>
+        </div>
+
+        <div class="fit-grid">
+          <ul class="fit-list">
+            <li><strong>Unstructured build</strong> – no shoulder pads, no heavy lining, just a clean silhouette that settles on your body over time.</li>
+            <li><strong>100% cotton</strong> – made in Los Angeles from fabrics that breathe in summer and layer easily in cooler months.</li>
+            <li><strong>Pocketed for real life</strong> – a deep inside pocket for your daily carry (phone, notebook, boarding pass, favorite pen) plus generous outside pockets that are built to be filled and actually used.</li>
+            <li><strong>Easy fit</strong> – Doubletake.style jackets are intentionally loose through the body and shoulders so you can move freely, layer comfortably, and stay relaxed all day.</li>
+          </ul>
+
+          <div class="fit-highlight">
+            Built to be worn, not just hung in a closet. The more you throw it on for coffee runs, train rides, and long weekends away,
+            the more the fabric softens, molds, and becomes yours.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROVENANCE / LIMITED RUN -->
+    <section class="section">
+      <div class="section-inner">
+        <div class="section-header">
+          <div class="section-label">Origin Story</div>
+          <h2 class="section-title">Made in Los Angeles. Built for everywhere.</h2>
+        </div>
+
+        <div class="provenance-card">
+          Each Doubletake.style jacket in this first run was cut and sewn in Los Angeles in a limited
+          batch. Every one is finished by hand, so when you grab your size and stripe,
+          you’re getting a small piece of our origin story — something you’ll still be reaching for years from now.
+          <div class="cta-center">
+            <a href="#styles" class="btn btn-ghost-dark">View Sizes &amp; Availability</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">© Doubletake.style 2025</div>
+      </nav>
+      <nav class="footer-links">
+        <a href="#styles">Shop</a>
+        <a href="#story">Story</a>
+        <a href="#fit-fabric">Fit</a>
+        <a href="contactus.html">Contact</a>
+      <div class="footer-social">
+        <span><a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const modal = document.getElementById("newsletter-modal");
+      const form = document.getElementById("newsletter-form");
+      const emailInput = document.getElementById("newsletter-email");
+      const successMsg = document.getElementById("newsletter-success");
+      const errorMsg = document.getElementById("newsletter-error");
+      const closeEls = modal.querySelectorAll("[data-close-newsletter]");
+
+      // Only show once per visitor (until they close or submit)
+      const SEEN_KEY = "dt_newsletter_seen";
+
+      function showModal() {
+        if (!modal) return;
+        if (localStorage.getItem(SEEN_KEY) === "true") return;
+        modal.classList.add("is-visible");
+      }
+
+      function hideModal() {
+        modal.classList.remove("is-visible");
+        localStorage.setItem(SEEN_KEY, "true");
+      }
+
+      // Show a few seconds after page load
+      setTimeout(showModal, 4000);
+
+      // Close buttons and clicking backdrop
+      closeEls.forEach((el) => {
+        el.addEventListener("click", hideModal);
+      });
+
+      // Handle submit
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        errorMsg.classList.remove("is-visible");
+        successMsg.classList.remove("is-visible");
+
+        const email = emailInput.value.trim();
+        if (!email) {
+          emailInput.focus();
+          return;
+        }
+
+        // Optional: simple front-end email check
+        const basicEmailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!basicEmailPattern.test(email)) {
+          errorMsg.textContent = "Please enter a valid email address.";
+          errorMsg.classList.add("is-visible");
+          return;
+        }
+
+        // Disable form while sending
+        form.querySelector("button[type='submit']").disabled = true;
+
+        try {
+          // Call your backend / serverless function to send the welcome email
+          const res = await fetch("/.netlify/functions/subscribe", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email }),
+          });
+
+          if (!res.ok) {
+            throw new Error("Request failed");
+          }
+
+          successMsg.classList.add("is-visible");
+          form.style.display = "none";
+          localStorage.setItem(SEEN_KEY, "true");
+        } catch (err) {
+          console.error(err);
+          errorMsg.textContent = "Something went wrong. Please try again in a moment.";
+          errorMsg.classList.add("is-visible");
+        } finally {
+          const btn = form.querySelector("button[type='submit']");
+          if (btn) btn.disabled = false;
+        }
+      });
+    });
+  </script>
+
+  <script src="cart.js"></script>
+</body>
+</html>

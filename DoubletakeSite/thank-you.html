@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Thank You | Doubletake.style</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    :root {
+      --bg: #f7f5f2;
+      --bg-alt: #ffffff;
+      --text: #111111;
+      --muted: #666666;
+      --accent: #003366;
+      --accent-soft: #c59b6d;
+      --border: #ded9cf;
+      --max-width: 1120px;
+      --radius-lg: 24px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .shell {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 3rem;
+    }
+
+    /* Header (match site) */
+    .site-header {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .site-header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .logo-link img {
+      height: 80px;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .header-nav a {
+      position: relative;
+      padding-bottom: 0.15rem;
+    }
+
+    .header-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent-soft);
+      transition: width 0.22s ease-out;
+    }
+
+    .header-nav a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      padding-top: 2.5rem;
+      padding-bottom: 2.5rem;
+    }
+
+    /* Thank-you layout */
+    .thankyou-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 1rem;
+    }
+
+    .thankyou-card {
+      max-width: 620px;
+      width: 100%;
+      background: var(--bg-alt);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border);
+      padding: 2.25rem 2.25rem 2.4rem;
+      text-align: left;
+    }
+
+    .status-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: radial-gradient(circle at 30% 30%, #ffffff, #f4eee4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .status-icon span {
+      font-size: 1.6rem;
+    }
+
+    .thankyou-title {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 2rem;
+      margin: 0 0 0.35rem;
+    }
+
+    .thankyou-subtitle {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin: 0 0 1.6rem;
+    }
+
+    .highlight-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: #f7f0e5;
+      border: 1px solid #e3d4c1;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #7b5b32;
+      margin-bottom: 1.3rem;
+    }
+
+    .order-meta {
+      font-size: 0.88rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .order-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .order-meta-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.72rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .order-meta-value {
+      font-weight: 500;
+    }
+
+    .order-summary {
+      margin: 1.7rem 0 1.4rem;
+      padding-top: 1.3rem;
+      border-top: 1px solid #e3ddd2;
+      font-size: 0.9rem;
+    }
+
+    .order-summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+    }
+
+    .order-summary-line span:first-child {
+      color: var(--muted);
+    }
+
+    .order-summary-total {
+      margin-top: 0.6rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid #e3ddd2;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+
+    .shipping-note,
+    .email-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    /* Buttons */
+    .thankyou-actions {
+      margin-top: 1.7rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.6rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out,
+        background 0.18s ease-out, border-color 0.18s ease-out,
+        color 0.18s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(0, 17, 51, 0.35);
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: #004b99;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(0, 17, 51, 0.4);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--border);
+      text-decoration: none;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent-soft);
+      background: #f8f2ea;
+    }
+
+    .tiny-text {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .site-header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+
+      .shell {
+        padding-inline: 1.2rem;
+      }
+
+      .thankyou-card {
+        padding-inline: 1.6rem;
+      }
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      padding: 1.75rem 1.5rem 2.25rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .site-footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      white-space: nowrap;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 640px) {
+      .site-footer-inner {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="logo-link">
+        <img src="images/doubletake-style-logo-navy-clear.png" alt="Doubletake.style logo" />
+      </a>
+
+      <div class="header-meta">
+        <span>21st Century Classics</span>
+        <nav class="header-nav">
+          <a href="index.html#styles">Jackets</a>
+          <a href="index.html#story">About</a>
+          <a href="cart.html">Cart <span data-cart-count></span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="thankyou-wrapper">
+      <section class="thankyou-card">
+        <div class="status-icon">
+          <span>✓</span>
+        </div>
+
+        <h1 class="thankyou-title">Thank you — your order is in.</h1>
+        <p class="thankyou-subtitle">
+          We’ve received your Doubletake jacket order. A confirmation email has been sent, and you’ll get a second
+          email as soon as your jacket ships from Los Angeles.
+        </p>
+
+        <div class="highlight-pill">
+          <span>Doubletake Jacket</span>
+          <span aria-hidden="true">•</span>
+          <span>21st Century Classic</span>
+        </div>
+
+        <div class="order-meta">
+          <div class="order-meta-row">
+            <div>
+              <div class="order-meta-label">Order</div>
+              <div class="order-meta-value" data-order-id>Pending</div>
+            </div>
+            <div>
+              <div class="order-meta-label">Status</div>
+              <div class="order-meta-value">Confirmed</div>
+            </div>
+          </div>
+          <div class="order-meta-row">
+            <div>
+              <div class="order-meta-label">Ships From</div>
+              <div class="order-meta-value">Los Angeles, California</div>
+            </div>
+            <div>
+              <div class="order-meta-label">Estimated Delivery</div>
+              <div class="order-meta-value">
+                Standard: 5–7 business days after dispatch
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-summary">
+          <div class="order-summary-line">
+            <span>Item</span>
+            <span>Doubletake Jacket</span>
+          </div>
+          <div class="order-summary-line">
+            <span>Shipping</span>
+            <span>Standard from Los Angeles</span>
+          </div>
+          <div class="order-summary-line">
+            <span>Payment method</span>
+            <span>Processed securely via PayPal</span>
+          </div>
+
+          <div class="order-summary-total">
+            <span>Total</span>
+            <span data-order-total>—</span>
+          </div>
+
+          <p class="shipping-note">
+            Most orders ship within 1–2 business days. Standard delivery is 5–7 business days; expedited and overnight
+            options follow the speeds shown at checkout.
+          </p>
+          <p class="email-note">
+            You’ll also receive a receipt directly from PayPal at the email address used during checkout.
+          </p>
+        </div>
+
+        <div class="thankyou-actions">
+          <a href="index.html#styles" class="btn btn-primary">Back to the collection</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            Follow on Instagram
+          </a>
+        </div>
+
+        <p class="tiny-text">
+          If anything on your order looks off, reply to your confirmation email or contact us at
+          <a href="mailto:hello@doubletake.style">hello@doubletake.style</a> and we’ll make it right.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-copy">
+        &copy; <span data-current-year></span> Doubletake.style
+      </div>
+      <nav class="footer-links">
+        <a href="index.html#styles">Shop</a>
+        <a href="index.html#story">Story</a>
+        <a href="care.html">Care</a>
+        <a href="mailto:hello@doubletake.style">Contact</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Parse ?orderId= and optional ?total=
+      function getQueryParam(name) {
+        const params = new URLSearchParams(window.location.search);
+        return params.get(name);
+      }
+
+      const orderId = getQueryParam("orderId");
+      const total = getQueryParam("total");
+
+      const orderIdEl = document.querySelector("[data-order-id]");
+      if (orderIdEl) {
+        orderIdEl.textContent = orderId || "Pending";
+      }
+
+      const totalEl = document.querySelector("[data-order-total]");
+      if (totalEl) {
+        if (total && !isNaN(parseFloat(total))) {
+          totalEl.textContent = "$" + parseFloat(total).toFixed(2);
+        } else {
+          totalEl.textContent = "See email receipt";
+        }
+      }
+
+      const yearEl = document.querySelector("[data-current-year]");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+    })();
+  </script>
+</body>
+</html>

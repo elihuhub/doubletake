@@ -1,0 +1,639 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Cart | Doubletake.style</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    :root {
+      --bg: #f7f5f2;
+      --bg-alt: #ffffff;
+      --text: #111111;
+      --muted: #666666;
+      --accent: #003366;
+      --accent-soft: #c59b6d;
+      --border: #ded9cf;
+      --max-width: 1120px;
+      --radius-lg: 24px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .shell {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 3rem;
+    }
+
+    /* Header (match PDP) */
+    .site-header {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .site-header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .logo-link img {
+      height: 80px;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .header-nav a {
+      position: relative;
+      padding-bottom: 0.15rem;
+    }
+
+    .header-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent-soft);
+      transition: width 0.22s ease-out;
+    }
+
+    .header-nav a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      padding-top: 1rem;
+    }
+
+    .page-title {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 1.9rem;
+      margin: 1.5rem 0 0.75rem;
+    }
+
+    .page-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .cart-card {
+      background: var(--bg-alt);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 1.75rem 1.75rem 2rem;
+      border: 1px solid var(--border);
+    }
+
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cart-table th,
+    .cart-table td {
+      padding: 0.7rem 0.6rem;
+      text-align: left;
+      border-bottom: 1px solid #e3ddd2;
+      vertical-align: middle;
+    }
+
+    .cart-table th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .cart-table td:nth-child(3),
+    .cart-table td:nth-child(5),
+    .cart-table th:nth-child(3),
+    .cart-table th:nth-child(5) {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .cart-table td:nth-child(4),
+    .cart-table th:nth-child(4) {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .cart-qty-input {
+      width: 3rem;
+      padding: 0.3rem 0.4rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .cart-remove {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+    }
+
+    .cart-remove:hover {
+      color: var(--accent);
+    }
+
+    .cart-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-items: flex-end;
+      border-top: 1px solid #e3ddd2;
+      padding-top: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .cart-subtotal {
+      font-size: 1rem;
+      display: flex;
+      gap: 0.75rem;
+      align-items: baseline;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .cart-subtotal span {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .cart-subtotal strong {
+      font-size: 1.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cart-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: right;
+      margin: 0;
+      max-width: 340px;
+    }
+
+    /* Discount code UI */
+    .cart-discount {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      align-items: flex-end;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .cart-discount-label {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .cart-discount-row {
+      display: flex;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .cart-discount-input {
+      flex: 1;
+      padding: 0.35rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      background: #faf7f0;
+    }
+
+    .cart-discount-message {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: right;
+      min-height: 1em;
+    }
+
+    .cart-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+      justify-content: flex-end;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out,
+        background 0.18s ease-out, border-color 0.18s ease-out,
+        color 0.18s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(0, 17, 51, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: #004b99;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(0, 17, 51, 0.4);
+    }
+
+    .btn {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--border);
+    }
+
+    .btn:hover {
+      border-color: var(--accent-soft);
+      background: #f8f2ea;
+    }
+
+    .btn.cart-clear {
+      font-weight: 500;
+    }
+
+    .empty-message {
+      background: var(--bg-alt);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.75rem 2rem;
+      border: 1px dashed var(--border);
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .empty-message a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 720px) {
+      .site-header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+
+      .shell {
+        padding-inline: 1.2rem;
+      }
+
+      .cart-card {
+        padding-inline: 1.2rem;
+      }
+
+      .cart-table {
+        font-size: 0.85rem;
+      }
+
+      .cart-actions {
+        width: 100%;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="logo-link">
+        <img src="images/doubletake-style-logo-navy-clear.png" alt="Doubletake.style logo" />
+      </a>
+
+      <div class="header-meta">
+        <span>21st Century Classics</span>
+        <nav class="header-nav">
+          <a href="index.html#styles">Jackets</a>
+          <a href="index.html#story">About</a>
+          <!-- Cart count hook -->
+          <a href="cart.html">Cart <span data-cart-count></span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <h1 class="page-title">Your Cart</h1>
+    <p class="page-subtitle">
+      Review your Doubletake.style jacket selections before checkout.
+    </p>
+
+    <!-- Hooks for cart.js -->
+    <section data-cart>
+      <!-- Empty state (shown when cart is empty) -->
+      <div class="empty-message" data-cart-empty>
+        Your cart is empty. <a href="index.html#styles">Return to the collection</a>.
+      </div>
+
+      <!-- Full cart (shown when there are items; cart.js will toggle display) -->
+      <div class="cart-card" data-cart-has-items style="display:none;">
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Size</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody data-cart-items>
+            <!-- Rows injected by cart.js -->
+          </tbody>
+        </table>
+
+        <div class="cart-summary">
+          <!-- Discount code box -->
+          <div class="cart-discount">
+            <div class="cart-discount-label">Discount code</div>
+            <div class="cart-discount-row">
+              <input
+                type="text"
+                class="cart-discount-input"
+                placeholder="Enter code"
+                data-discount-code
+              />
+              <button type="button" class="btn cart-discount-apply" data-discount-apply>
+                Apply
+              </button>
+            </div>
+            <p class="cart-discount-message" data-discount-message></p>
+          </div>
+
+          <div class="cart-subtotal">
+            <span>Cart Total (before tax &amp; shipping)</span>
+            <strong data-cart-subtotal>$0.00</strong>
+          </div>
+          <p class="cart-note">
+            Taxes and shipping will be calculated on the next step.
+          </p>
+          <div class="cart-actions">
+            <button type="button" class="btn cart-clear" data-cart-clear>Clear Cart</button>
+            <!-- Checkout link to checkout.html -->
+            <a href="checkout.html" class="btn btn-primary" data-cart-checkout>Checkout</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="cart.js"></script>
+  <script>
+  (function () {
+    try {
+      const DISCOUNT_STORAGE_KEY = "doubletakeDiscount";
+
+      const subtotalEl = document.querySelector("[data-cart-subtotal]");
+      const discountInput = document.querySelector("[data-discount-code]");
+      const applyBtn = document.querySelector("[data-discount-apply]");
+      const messageEl = document.querySelector("[data-discount-message]");
+      const itemsBody = document.querySelector("[data-cart-items]");
+      const clearBtn = document.querySelector("[data-cart-clear]");
+
+      if (!subtotalEl || !discountInput || !applyBtn || !messageEl) return;
+
+      // Discount codes:
+      // WELCOME10 = 10% off ONE jacket (single unit)
+      // FRIEND20  = 20% off the entire cart subtotal
+      const DISCOUNT_CODES = {
+        "WELCOME10": { type: "percent", value: 0.10, scope: "single" },
+        "FRIEND20":  { type: "percent", value: 0.20, scope: "cart" }
+        // Example flat code:
+        // "TAKE25": { type: "flat", value: 25, scope: "cart" }
+      };
+
+      function parseMoney(str) {
+        if (!str) return 0;
+        const num = parseFloat(String(str).replace(/[^0-9.]/g, ""));
+        return isNaN(num) ? 0 : num;
+      }
+
+      function formatMoney(amount) {
+        return "$" + amount.toFixed(2);
+      }
+
+      // Compute the *true* cart subtotal from the table (price × qty for each row)
+      function getBaseSubtotalFromDom() {
+        if (!itemsBody) return parseMoney(subtotalEl.textContent);
+        let subtotal = 0;
+        itemsBody.querySelectorAll("tr").forEach((row) => {
+          const priceCell = row.querySelector("td:nth-child(3)");
+          const qtyInput = row.querySelector("input.cart-qty-input");
+          const price = priceCell ? parseMoney(priceCell.textContent) : 0;
+          const qty = qtyInput ? (parseInt(qtyInput.value, 10) || 0) : 1;
+          subtotal += price * qty;
+        });
+        return subtotal;
+      }
+
+      // Read the price of the first jacket (one unit) from the cart table
+      function getFirstUnitPriceFromDom() {
+        if (!itemsBody) return 0;
+        const firstRow = itemsBody.querySelector("tr");
+        if (!firstRow) return 0;
+        // Price is column 3 based on your table
+        const priceCell = firstRow.querySelector("td:nth-child(3)");
+        if (!priceCell) return 0;
+        return parseMoney(priceCell.textContent);
+      }
+
+      function clearStoredDiscount() {
+        try {
+          localStorage.removeItem(DISCOUNT_STORAGE_KEY);
+        } catch (e) {
+          console.error("Error clearing stored discount:", e);
+        }
+      }
+
+      function storeDiscount(amount, code) {
+        if (!amount || amount <= 0) {
+          clearStoredDiscount();
+          return;
+        }
+        try {
+          localStorage.setItem(
+            DISCOUNT_STORAGE_KEY,
+            JSON.stringify({ code: code, amount: Number(amount) })
+          );
+        } catch (e) {
+          console.error("Error storing discount:", e);
+        }
+      }
+
+      function applyDiscount() {
+        const rawCode = discountInput.value.trim();
+        const code = rawCode.toUpperCase();
+        const config = DISCOUNT_CODES[code];
+
+        const baseSubtotal = getBaseSubtotalFromDom();
+        let discount = 0;
+
+        if (config) {
+          const scope = config.scope || "single";
+
+          if (config.type === "percent") {
+            if (scope === "cart") {
+              // Percent off entire cart subtotal
+              discount = baseSubtotal * config.value;
+            } else {
+              // Percent off ONE jacket
+              const unitPrice = getFirstUnitPriceFromDom();
+              if (unitPrice > 0) {
+                discount = unitPrice * config.value;
+              }
+            }
+          } else if (config.type === "flat") {
+            if (scope === "cart") {
+              discount = config.value;
+            } else {
+              const unitPrice = getFirstUnitPriceFromDom();
+              if (unitPrice > 0) {
+                discount = Math.min(config.value, unitPrice);
+              }
+            }
+          }
+        }
+
+        // Never exceed subtotal
+        const currentDiscount = Math.min(discount, baseSubtotal);
+        const finalTotal = Math.max(baseSubtotal - currentDiscount, 0);
+
+        // Messaging + storage
+        if (!rawCode) {
+          messageEl.textContent = "";
+          clearStoredDiscount();
+        } else if (!config) {
+          messageEl.textContent = "Code not recognized.";
+          clearStoredDiscount();
+        } else if (currentDiscount > 0) {
+          if (config.type === "percent") {
+            const pct = Math.round(config.value * 100);
+            if ((config.scope || "single") === "cart") {
+              messageEl.textContent =
+                code + " applied: -" + formatMoney(currentDiscount) + " (" + pct + "% off your cart).";
+            } else {
+              messageEl.textContent =
+                code + " applied: -" + formatMoney(currentDiscount) + " on one jacket (" + pct + "% off).";
+            }
+          } else {
+            if ((config.scope || "single") === "cart") {
+              messageEl.textContent =
+                code + " applied: -" + formatMoney(currentDiscount) + " off your cart.";
+            } else {
+              messageEl.textContent =
+                code + " applied: -" + formatMoney(currentDiscount) + " on one jacket.";
+            }
+          }
+          storeDiscount(currentDiscount, code);
+        } else {
+          messageEl.textContent = "Code applied, but no eligible jacket found.";
+          clearStoredDiscount();
+        }
+
+        // Update the displayed cart total
+        subtotalEl.textContent = formatMoney(finalTotal);
+      }
+
+      applyBtn.addEventListener("click", function () {
+        applyDiscount();
+      });
+
+      discountInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          applyDiscount();
+        }
+      });
+
+      // If user clears the cart, also clear the stored discount + UI
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          clearStoredDiscount();
+          messageEl.textContent = "";
+          discountInput.value = "";
+          // Reset subtotal display to the base subtotal (cart.js will also recalc)
+          const baseSubtotal = getBaseSubtotalFromDom();
+          subtotalEl.textContent = formatMoney(baseSubtotal);
+        });
+      }
+    } catch (e) {
+      console.error("Discount code script error:", e);
+    }
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1016 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Checkout | Doubletake.style</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    :root {
+      --bg: #f7f5f2;
+      --bg-alt: #ffffff;
+      --text: #111111;
+      --muted: #666666;
+      --accent: #003366;
+      --accent-soft: #c59b6d;
+      --border: #ded9cf;
+      --max-width: 1120px;
+      --radius-lg: 24px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .shell {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 3rem;
+    }
+
+    /* Header (match PDP/cart) */
+    .site-header {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .site-header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .logo-link img {
+      height: 80px;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .header-nav a {
+      position: relative;
+      padding-bottom: 0.15rem;
+    }
+
+    .header-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent-soft);
+      transition: width 0.22s ease-out;
+    }
+
+    .header-nav a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      padding-top: 1rem;
+    }
+
+    .page-title {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 1.9rem;
+      margin: 1.5rem 0 0.4rem;
+    }
+
+    .page-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Layout */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .checkout-card,
+    .summary-card {
+      background: var(--bg-alt);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border);
+      padding: 1.75rem 1.75rem 2rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .checkout-card h2,
+    .summary-card h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .checkout-card p.helper {
+      margin: 0 0 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem 1rem;
+    }
+
+    .form-row {
+      margin-bottom: 0.85rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.25rem;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      background: #faf7f0;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    select:focus {
+      outline: 2px solid var(--accent-soft);
+      outline-offset: 1px;
+    }
+
+    .radio-group {
+      display: grid;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #faf7f0;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .radio-option input[type="radio"] {
+      margin-right: 0.6rem;
+    }
+
+    .radio-main {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .radio-label {
+      font-weight: 500;
+    }
+
+    .radio-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .radio-price {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out,
+        background 0.18s ease-out, border-color 0.18s ease-out,
+        color 0.18s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(0, 17, 51, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: #004b99;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(0, 17, 51, 0.4);
+    }
+
+    .btn-pay {
+      width: 100%;
+      justify-content: center;
+      margin-top: 0.4rem;
+    }
+
+    /* Summary */
+    .summary-card h2 {
+      margin-bottom: 0.9rem;
+    }
+
+    .product-details {
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #e3ddd2;
+      padding-bottom: 0.9rem;
+      font-size: 0.85rem;
+    }
+
+    .product-details-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .product-main-line {
+      font-weight: 500;
+      margin-bottom: 0.15rem;
+    }
+
+    .product-meta-line {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .product-price-line {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .product-shipping-line {
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .summary-items {
+      border-bottom: 1px solid #e3ddd2;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.7rem;
+    }
+
+    .summary-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.85rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .summary-item-main {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .summary-item-name {
+      font-weight: 500;
+    }
+
+    .summary-item-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .summary-item-price {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .summary-empty {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .summary-line span:first-child {
+      color: var(--muted);
+    }
+
+    .summary-total {
+      margin-top: 0.5rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid #e3ddd2;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .summary-total-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .summary-total-amount {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .summary-note {
+      margin-top: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .checkout-footer-note {
+      margin-top: 0.8rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Policies block */
+    .policy-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .policy-list li + li {
+      margin-top: 0.35rem;
+    }
+
+    .policy-list a {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    .policy-list a:hover {
+      color: var(--accent);
+    }
+
+    /* PayPal container */
+    #paypal-button-container {
+      margin-top: 0.75rem;
+    }
+
+    @media (max-width: 900px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .site-header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+
+      .shell {
+        padding-inline: 1.2rem;
+      }
+
+      .checkout-card,
+      .summary-card {
+        padding-inline: 1.2rem;
+      }
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      padding: 1.75rem 1.5rem 2.25rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .site-footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      white-space: nowrap;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 640px) {
+      .site-footer-inner {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="logo-link">
+        <img src="images/doubletake-style-logo-navy-clear.png" alt="Doubletake.style logo" />
+      </a>
+
+      <div class="header-meta">
+        <span>21st Century Classics</span>
+        <nav class="header-nav">
+          <a href="index.html#styles">Jackets</a>
+          <a href="index.html#story">About</a>
+          <!-- Cart badge hook -->
+          <a href="cart.html">Cart <span data-cart-count></span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <h1 class="page-title">Checkout</h1>
+    <p class="page-subtitle">
+      Final step: your Doubletake jacket ships from Los Angeles once your order is confirmed.
+    </p>
+
+    <section class="checkout-grid">
+      <!-- Left: customer info, shipping, payment -->
+      <div>
+        <!-- Contact -->
+        <section class="checkout-card">
+          <h2>Contact</h2>
+          <p class="helper">We’ll send your order confirmation and shipping updates here.</p>
+
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" autocomplete="email" />
+          </div>
+
+          <div class="form-row">
+            <label for="phone">Phone (optional)</label>
+            <input id="phone" type="tel" name="phone" autocomplete="tel" />
+          </div>
+        </section>
+
+        <!-- Shipping Address -->
+        <section class="checkout-card">
+          <h2>Shipping Address</h2>
+          <p class="helper">Used to calculate shipping and local taxes.</p>
+
+          <div class="form-grid">
+            <div>
+              <label for="first-name">First Name</label>
+              <input id="first-name" type="text" name="first-name" autocomplete="given-name" />
+            </div>
+            <div>
+              <label for="last-name">Last Name</label>
+              <input id="last-name" type="text" name="last-name" autocomplete="family-name" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="address1">Address</label>
+            <input id="address1" type="text" name="address1" autocomplete="address-line1" />
+          </div>
+
+          <div class="form-row">
+            <label for="address2">Apartment, suite, etc. (optional)</label>
+            <input id="address2" type="text" name="address2" autocomplete="address-line2" />
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label for="city">City</label>
+              <input id="city" type="text" name="city" autocomplete="address-level2" />
+            </div>
+            <div>
+              <label for="zip">ZIP / Postal Code</label>
+              <input id="zip" type="text" name="shipping-zip" autocomplete="postal-code" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label for="state">State / Province</label>
+              <select id="state" name="shipping-state" autocomplete="address-level1">
+                <option value="">Select</option>
+                <option value="NY">New York</option>
+                <option value="CA">California</option>
+                <option value="FL">Florida</option>
+                <option value="TX">Texas</option>
+                <option value="MA">Massachusetts</option>
+                <option value="CT">Connecticut</option>
+                <option value="NJ">New Jersey</option>
+                <option value="PA">Pennsylvania</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="country">Country</label>
+              <select id="country" name="country" autocomplete="country">
+                <option value="US">United States</option>
+                <option value="CA">Canada</option>
+                <option value="GB">United Kingdom</option>
+                <option value="EU">European Union</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Shipping Method -->
+        <section class="checkout-card">
+          <h2>Shipping</h2>
+          <p class="helper">Choose the pace that matches your plans.</p>
+
+          <div class="radio-group">
+            <label class="radio-option">
+              <div class="radio-main">
+                <input type="radio" name="shipping-method" value="standard" data-shipping-cost="0" checked />
+                <div>
+                  <div class="radio-label">Standard</div>
+                  <div class="radio-meta">5–7 business days</div>
+                </div>
+              </div>
+              <div class="radio-price">Free</div>
+            </label>
+
+            <label class="radio-option">
+              <div class="radio-main">
+                <input type="radio" name="shipping-method" value="expedited" data-shipping-cost="25" />
+                <div>
+                  <div class="radio-label">Expedited</div>
+                  <div class="radio-meta">2–3 business days</div>
+                </div>
+              </div>
+              <div class="radio-price">$25.00</div>
+            </label>
+
+            <label class="radio-option">
+              <div class="radio-main">
+                <input type="radio" name="shipping-method" value="overnight" data-shipping-cost="45" />
+                <div>
+                  <div class="radio-label">Overnight</div>
+                  <div class="radio-meta">Next business day (Mon–Fri)</div>
+                </div>
+              </div>
+              <div class="radio-price">$45.00</div>
+            </label>
+          </div>
+        </section>
+
+        <!-- Payment (PayPal Smart Buttons only) -->
+        <section class="checkout-card">
+          <h2>Payment</h2>
+          <p class="helper">
+            Secure checkout powered by PayPal. Pay with your PayPal balance or any major debit/credit card — we never
+            see or store your card details.
+          </p>
+
+          <!-- PayPal Smart Buttons render here -->
+          <div id="paypal-button-container"></div>
+
+          <p class="checkout-footer-note">
+            After payment you’ll be redirected to a confirmation page and receive an email receipt. By placing your
+            order, you agree to our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy
+            Policy</a>.
+          </p>
+        </section>
+
+        <!-- Policies & legal -->
+        <section class="checkout-card">
+          <h2>Policies</h2>
+          <p class="helper">A few details before you check out.</p>
+          <ul class="policy-list">
+            <li>
+              <a href="shipping.html">Shipping policy</a> – Jackets ship from Los Angeles. Standard shipping is 5–7
+              business days, with expedited (2–3 business days) and overnight options available.
+            </li>
+            <li>
+              <a href="returns.html">Refund &amp; return policy</a> – See details on sizing, exchanges, and returns.
+            </li>
+            <li>
+              <a href="privacy.html">Privacy policy</a> – How we handle your information.
+            </li>
+            <li>
+              <a href="terms.html">Terms of service</a> – The fine print for shopping at Doubletake.style.
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- Right: Order summary -->
+      <aside>
+        <section class="summary-card">
+          <h2>Order Summary</h2>
+
+          <div class="summary-items" data-checkout-items-wrapper>
+            <div class="summary-empty" data-summary-empty>
+              Your cart is empty. <a href="index.html#styles">Return to the collection</a>.
+            </div>
+            <div data-summary-list style="display:none;">
+              <!-- Item rows injected here -->
+            </div>
+          </div>
+
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span data-checkout-subtotal>$0.00</span>
+          </div>
+
+          <!-- NEW: discount line (shown only if discount > 0) -->
+          <div class="summary-line" data-checkout-discount-row style="display:none;">
+            <span>Discount</span>
+            <span data-checkout-discount>-$0.00</span>
+          </div>
+
+          <div class="summary-line">
+            <span>Shipping</span>
+            <span data-checkout-shipping>Free</span>
+          </div>
+          <div class="summary-line">
+            <span>Estimated Tax</span>
+            <span data-checkout-tax">$0.00</span>
+          </div>
+
+          <div class="summary-total">
+            <div class="summary-total-label">Total</div>
+            <div class="summary-total-amount" data-checkout-total>$0.00</div>
+          </div>
+
+          <p class="summary-note">
+            Tax is estimated based on your shipping address and may be adjusted at final processing.
+          </p>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <!-- Footer (match index/footer links) -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-copy">
+        &copy; <span data-current-year></span> Doubletake.style
+      </div>
+      <nav class="footer-links">
+        <a href="index.html#styles">Shop</a>
+        <a href="index.html#story">Story</a>
+        <a href="index.html#fit-fabric">Fit</a>
+        <a href="mailto:hello@doubletake.style">Contact</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Shared cart logic (updates header cart count, handles PDP/cart localStorage) -->
+  <script src="cart.js"></script>
+
+  <!-- Checkout-specific logic (totals, summary, product info) -->
+  <script>
+    (function () {
+      const STORAGE_KEY = "doubletakeCart";
+      const DISCOUNT_STORAGE_KEY = "doubletakeDiscount";
+      let checkoutSubtotal = 0; // raw subtotal (before discount)
+      let discountAmount = 0;   // discount to apply (from cart page)
+      let lastTotals = { subtotal: 0, shipping: 0, tax: 0, total: 0 };
+
+      function getCart() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          console.error("Error reading cart on checkout:", e);
+          return [];
+        }
+      }
+
+      function loadDiscountFromStorage() {
+        try {
+          const raw = localStorage.getItem(DISCOUNT_STORAGE_KEY);
+          if (!raw) {
+            discountAmount = 0;
+            return;
+          }
+
+          let amount = 0;
+          const data = JSON.parse(raw);
+
+          if (data && typeof data === "object" && data !== null && "amount" in data) {
+            amount = Number(data.amount);
+          } else {
+            amount = Number(data);
+          }
+
+          if (isNaN(amount) || amount < 0) {
+            discountAmount = 0;
+          } else {
+            discountAmount = amount;
+          }
+        } catch (e) {
+          console.error("Error reading discount from storage:", e);
+          discountAmount = 0;
+        }
+      }
+
+      function formatMoney(amount) {
+        return "$" + amount.toFixed(2);
+      }
+
+      function getSelectedShippingCost() {
+        const radio = document.querySelector('input[name="shipping-method"]:checked');
+        if (!radio) return 0;
+        const cost = parseFloat(radio.dataset.shippingCost);
+        return isNaN(cost) ? 0 : cost;
+      }
+
+      function getTaxRateForState(state) {
+        switch (state) {
+          case "NY": return 0.08875; // NYC-ish
+          case "CA": return 0.085;
+          case "FL": return 0.07;
+          case "TX": return 0.0625;
+          case "MA": return 0.0625;
+          case "CT": return 0.0635;
+          case "NJ": return 0.06625;
+          case "PA": return 0.06;
+          case "OTHER": return 0.06;
+          default: return 0;
+        }
+      }
+
+      function computeTotals() {
+        const subtotalEl = document.querySelector("[data-checkout-subtotal]");
+        const shippingEl = document.querySelector("[data-checkout-shipping]");
+        const taxEl = document.querySelector("[data-checkout-tax]");
+        const totalEl = document.querySelector("[data-checkout-total]");
+        const discountRow = document.querySelector("[data-checkout-discount-row]");
+        const discountEl = document.querySelector("[data-checkout-discount]");
+        const stateSelect = document.querySelector('select[name="shipping-state"]');
+
+        const rawSubtotal = checkoutSubtotal || 0;
+        const shippingCost = getSelectedShippingCost();
+        const appliedDiscount = Math.min(discountAmount || 0, rawSubtotal);
+        const taxableSubtotal = Math.max(rawSubtotal - appliedDiscount, 0);
+        const taxRate = stateSelect ? getTaxRateForState(stateSelect.value) : 0;
+        const taxAmount = (taxableSubtotal + shippingCost) * taxRate;
+        const total = taxableSubtotal + shippingCost + taxAmount;
+
+        if (subtotalEl) subtotalEl.textContent = formatMoney(taxableSubtotal);
+        if (shippingEl) {
+          shippingEl.textContent = shippingCost === 0 ? "Free" : formatMoney(shippingCost);
+        }
+        if (taxEl) taxEl.textContent = formatMoney(taxAmount);
+
+        // Show/hide discount line
+        if (discountRow && discountEl) {
+          if (appliedDiscount > 0) {
+            discountRow.style.display = "flex";
+            discountEl.textContent = "-" + formatMoney(appliedDiscount);
+          } else {
+            discountRow.style.display = "none";
+            discountEl.textContent = "-$0.00";
+          }
+        }
+
+        if (totalEl) totalEl.textContent = formatMoney(total);
+
+        lastTotals = { subtotal: taxableSubtotal, shipping: shippingCost, tax: taxAmount, total };
+      }
+
+      function renderOrderSummary() {
+        const wrapper = document.querySelector("[data-checkout-items-wrapper]");
+        if (!wrapper) return;
+
+        const emptyEl = wrapper.querySelector("[data-summary-empty]");
+        const listContainer = wrapper.querySelector("[data-summary-list]");
+
+        const productDetailsBlock = document.querySelector("[data-product-details]");
+        const productNameEl = document.querySelector("[data-product-name]");
+        const productSizeEl = document.querySelector("[data-product-size]");
+        const productColorwayEl = document.querySelector("[data-product-colorway]");
+        const productPriceEl = document.querySelector("[data-product-price]");
+
+        const cart = getCart();
+        checkoutSubtotal = 0;
+        listContainer.innerHTML = "";
+
+        if (!cart.length) {
+          if (emptyEl) emptyEl.style.display = "block";
+          if (listContainer) listContainer.style.display = "none";
+          if (productDetailsBlock) productDetailsBlock.style.display = "none";
+          discountAmount = 0;
+          try { localStorage.removeItem(DISCOUNT_STORAGE_KEY); } catch (e) {}
+          computeTotals();
+          return;
+        }
+
+        emptyEl.style.display = "none";
+        listContainer.style.display = "block";
+
+        cart.forEach((item) => {
+          const lineTotal = item.price * item.quantity;
+          checkoutSubtotal += lineTotal;
+
+          const row = document.createElement("div");
+          row.className = "summary-item-row";
+          row.innerHTML = `
+            <div class="summary-item-main">
+              <span class="summary-item-name">${item.name}</span>
+              <span class="summary-item-meta">Size ${item.size || ""} · Qty ${item.quantity}</span>
+            </div>
+            <div class="summary-item-price">${formatMoney(lineTotal)}</div>
+          `;
+          listContainer.appendChild(row);
+        });
+
+        // Clear product info (use first cart item)
+        const first = cart[0];
+        if (productDetailsBlock) productDetailsBlock.style.display = "block";
+        if (productNameEl) productNameEl.textContent = first.name || "Doubletake Jacket";
+        if (productSizeEl) {
+          productSizeEl.textContent = first.size ? "Size " + first.size : "Size as selected";
+        }
+        if (productColorwayEl) {
+          // If you store colorway separately on the cart item, plug it in here.
+          productColorwayEl.textContent = first.colorway || "Colorway as selected";
+        }
+        if (productPriceEl) productPriceEl.textContent = formatMoney(first.price || 0);
+
+        // Load any discount that was applied on the cart page
+        loadDiscountFromStorage();
+        computeTotals();
+      }
+
+      function initShippingListeners() {
+        document.querySelectorAll('input[name="shipping-method"]').forEach((radio) => {
+          radio.addEventListener("change", computeTotals);
+        });
+        const stateSelect = document.querySelector('select[name="shipping-state"]');
+        if (stateSelect) {
+          stateSelect.addEventListener("change", computeTotals);
+        }
+      }
+
+      function initFooterYear() {
+        const yearEl = document.querySelector("[data-current-year]");
+        if (yearEl) {
+          yearEl.textContent = new Date().getFullYear();
+        }
+      }
+
+      // Initialize on load
+      renderOrderSummary();
+      initShippingListeners();
+      initFooterYear();
+
+      // Expose totals to PayPal Smart Buttons
+      window.getCheckoutTotals = function () {
+        return lastTotals;
+      };
+    })();
+  </script>
+
+  <!-- PayPal JS SDK (replace YOUR_CLIENT_ID with your real PayPal client ID) -->
+  <script src="https://www.paypal.com/sdk/js?client-id=YOUR_CLIENT_ID&currency=USD"></script>
+  <script>
+    paypal.Buttons({
+      onClick: function (data, actions) {
+        const totals = window.getCheckoutTotals ? window.getCheckoutTotals() : { total: 0 };
+        if (!totals || !totals.total || totals.total <= 0) {
+          alert("Your cart is empty. Please add a jacket before checking out.");
+          return actions.reject();
+        }
+        return actions.resolve();
+      },
+
+      createOrder: function (data, actions) {
+        const totals = window.getCheckoutTotals ? window.getCheckoutTotals() : { total: 0 };
+        return actions.order.create({
+          purchase_units: [{
+            description: "Doubletake Jacket Order",
+            amount: {
+              currency_code: "USD",
+              value: totals.total.toFixed(2)
+            }
+          }]
+        });
+      },
+
+      onApprove: function (data, actions) {
+        return actions.order.capture().then(function (details) {
+          // TODO: send order + contact/shipping info to your backend
+          // and trigger a branded confirmation email.
+          // PayPal will automatically send their own receipt as well.
+
+          // Clear cart + discount
+          try {
+            localStorage.removeItem("doubletakeCart");
+            localStorage.removeItem("doubletakeDiscount");
+          } catch (e) {
+            console.error("Error clearing storage after PayPal payment:", e);
+          }
+
+          // Redirect to thank you page with order id in query string
+          window.location.href = "thank-you.html?orderId=" + encodeURIComponent(data.orderID || "");
+        });
+      },
+
+      onError: function (err) {
+        console.error(err);
+        alert("There was an error processing your payment. Please try again or use another browser.");
+      }
+    }).render("#paypal-button-container");
+  </script>
+</body>
+</html>
